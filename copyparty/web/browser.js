@@ -1031,7 +1031,6 @@ ebi('tree').innerHTML = (
 );
 clmod(ebi('tree'), 'sbar', 1);
 ebi('entree').setAttribute('tt', L.tt_entree);
-ebi('goh').textContent = L.goh;
 QS('#op_mkdir input[type="submit"]').value = L.ab_mkdir;
 QS('#op_new_md input[type="submit"]').value = L.ab_mkdoc;
 QS('#op_msg input[type="submit"]').value = L.ab_msg;
@@ -3585,7 +3584,7 @@ function eval_hash() {
 	document.body.insertBefore(d, ebi('ops'));
 
 	// folder nav
-	ebi('goh').parentElement.appendChild(mknod('span', null,
+	ebi('wfp').appendChild(mknod('span', null,
 		'<a href="#" id="gop" tt="' + L.gop + '</a>/<a href="#" id="gou" tt="' + L.gou + '</a>/<a href="#" id="gon" tt="' + L.gon + '</a>'));
 	ebi('gop').onclick = function () { tree_neigh(-1); }
 	ebi('gon').onclick = function () { tree_neigh(1); }
@@ -7954,7 +7953,7 @@ function apply_perms(res) {
 		dst = idp_login.replace(/\{dst\}/g, get_evpath());
 
 	ebi('acc_info').innerHTML = '<span id="srv_info2"><span>' + srvinf +
-		'</span></span><span' + aclass + axs + L.access + '</span>' + (acct != '*' ?
+		'</span></span>'+'<a id="goh" href="/?h">' + L.goh + '</a>' + '<span' + aclass + axs + L.access + '</span>' + (acct != '*' ?
 			'<form id="flogout" method="post" enctype="multipart/form-data"><input type="hidden" name="act" value="logout" /><input id="blogout" type="submit" value="' + L.logout + acct + '"></form>' :
 			'<a href="' + dst + '">' + L.login + '</a>');
 
