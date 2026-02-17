@@ -101,6 +101,7 @@ web/splash.html
 web/splash.js
 web/svcs.html
 web/svcs.js
+web/themes.css
 web/tl/chi.js
 web/tl/cze.js
 web/tl/deu.js
