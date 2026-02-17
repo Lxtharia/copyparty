@@ -127,8 +127,8 @@ if (1)
 		"ot_mkdir": "mkdir: create a new directory",
 		"ot_md": "new-file: create a new textfile",
 		"ot_msg": "msg: send a message to the server log",
-		"ot_mp": "media player options",
-		"ot_cfg": "configuration options",
+		"ot_mp": "Media player settings",
+		"ot_cfg": "Settings",
 		"ot_u2i": 'up2k: upload files (if you have write-access) or toggle into the search-mode to see if they exist somewhere on the server$N$Nuploads are resumable, multithreaded, and file timestamps are preserved, but it uses more CPU than [🎈]&nbsp; (the basic uploader)<br /><br />during uploads, this icon becomes a progress indicator!',
 		"ot_u2w": 'up2k: upload files with resume support (close your browser and drop the same files in later)$N$Nmultithreaded, and file timestamps are preserved, but it uses more CPU than [🎈]&nbsp; (the basic uploader)<br /><br />during uploads, this icon becomes a progress indicator!',
 		"ot_noie": 'Please use Chrome / Firefox / Edge',
@@ -743,19 +743,34 @@ if (!Ls[lang])
 
 modal.load();
 
+let sep1 = '<span class="sep">//</span>'
+let sep2 = '<span class="sep">\\\\</span>'
+
+ebi('status-bar-left').innerHTML = (
+	'<a id="goh" href="/?h">' + L.goh + '</a>'  // Control Panel
+	+ sep1
+	+ '<span id="srv_info2"></span>'
+	+ sep1
+	+ '<a href="#" class="opa" id="opa_msg" data-dest="msg" tt="' + L.ot_msg + '">Send Log Msg📟</a>'
+);
+ebi('status-bar-right').innerHTML = (
+	'<span id="acc_info"></span>'
+	+ sep2
+	+ `<a href="#" class="opa" id="opa_cfg" data-dest="cfg"   tt="${L.ot_cfg}">${L.ot_cfg} ⚙️</a>`
+	+ sep2
+	+ `<a href="#" class="opa" id="opa_auc" data-dest="player" tt="${L.ot_mp}">${L.ot_mp} 🎵</a>`
+	+ sep2
+);
 
 // toolbar
 ebi('ops').innerHTML = (
-	'<a href="#" id="opa_x" data-dest="" tt="' + L.ot_close + '">--</a>' +
-	'<a href="#" id="opa_srch" data-perm="read" data-dep="idx" data-dest="search" tt="' + L.ot_search + '">🔎</a>' +
+	'<a href="#" class="opa" id="opa_x" data-dest="" tt="' + L.ot_close + '">x</a>' +
+	'<a href="#" class="opa" id="opa_srch" data-perm="read" data-dep="idx" data-dest="search" tt="' + L.ot_search + '">🔎</a>' +
 	(have_del ? '<a href="#" id="opa_del" data-perm="write" data-dest="unpost" tt="' + L.ot_unpost + '">🧯</a>' : '') +
-	'<a href="#" id="opa_up" data-dest="up2k">🚀</a>' +
-	'<a href="#" id="opa_bup" data-perm="write" data-dest="bup" tt="' + L.ot_bup + '">🎈</a>' +
-	'<a href="#" id="opa_mkd" data-perm="write" data-dest="mkdir" tt="' + L.ot_mkdir + '">📂</a>' +
-	'<a href="#" id="opa_md" data-perm="read write" data-dest="new_md" tt="' + L.ot_md + '">📝</a>' +
-	'<a href="#" id="opa_msg" data-dest="msg" tt="' + L.ot_msg + '">📟</a>' +
-	'<a href="#" id="opa_auc" data-dest="player" tt="' + L.ot_mp + '">🎺</a>' +
-	'<a href="#" id="opa_cfg" data-dest="cfg" tt="' + L.ot_cfg + '">⚙️</a>' +
+	'<a href="#" class="opa" id="opa_up"  data-dest="up2k">🚀</a>' +
+	'<a href="#" class="opa" id="opa_bup" data-perm="write" data-dest="bup" tt="' + L.ot_bup + '">🎈</a>' +
+	'<a href="#" class="opa" id="opa_mkd" data-perm="write" data-dest="mkdir" tt="' + L.ot_mkdir + '">📂</a>' +
+	'<a href="#" class="opa" id="opa_md"  data-perm="read write" data-dest="new_md" tt="' + L.ot_md + '">📝</a>' +
 	(IE ? '<span id="noie">' + L.ot_noie + '</span>' : '') +
 	'<div id="opdesc"></div>'
 );
@@ -1066,7 +1081,7 @@ ebi('rcm').innerHTML = (
 );
 
 (function () {
-	var ops = QSA('#ops>a');
+	var ops = QSA('a.opa');
 	for (var a = 0; a < ops.length; a++) {
 		ops[a].onclick = opclick;
 		var v = ops[a].getAttribute('data-dest');
@@ -1101,12 +1116,12 @@ function goto(dest) {
 	for (var a = obj.length - 1; a >= 0; a--)
 		clmod(obj[a], 'act');
 
-	obj = QSA('#ops>a');
+	obj = QSA('a.opa');
 	for (var a = obj.length - 1; a >= 0; a--)
 		clmod(obj[a], 'act');
 
 	if (dest) {
-		var lnk = QS('#ops>a[data-dest=' + dest + ']'),
+		var lnk = QS('a.opa[data-dest=' + dest + ']'),
 			nps = lnk.getAttribute('data-perm');
 
 		nps = nps && nps.length ? nps.split(' ') : [];
@@ -3578,10 +3593,6 @@ function eval_hash() {
 					d.focus();
 			};
 		})(a);
-
-	// account-info label
-	var d = mknod('div', 'acc_info');
-	document.body.insertBefore(d, ebi('ops'));
 
 	// folder nav
 	ebi('wfp').appendChild(mknod('span', null,
@@ -6169,7 +6180,7 @@ var ahotkeys = function (e) {
 			return ebi('sh_abrt').click();
 
 		if (QS('.opview.act'))
-			return QS('#ops>a').click();
+			return QS('a.opa').click();
 
 		if (widget.is_open)
 			return widget.close();
@@ -7418,7 +7429,7 @@ var treectl = (function () {
 
 		srvinf = res.srvinf;
 		if (rtt !== null)
-			srvinf += (srvinf ? '</span> // <span>rtt: ' : 'rtt: ') + rtt;
+			srvinf += (srvinf ? '</span> ' + sep1 + ' <span>rtt: ' : 'rtt: ') + rtt;
 
 		var o = ebi('srv_info2');
 		if (o)
@@ -7917,14 +7928,14 @@ function apply_perms(res) {
 
 	if (konmai < 0) {
 		acct = 'Ted Faro';
-		srvinf = 'FAS Nexus</span> // <span>57.3 EiB free of 127 EiB';
+		srvinf = 'FAS Nexus</span>' + sep1 + ' <span>57.3 EiB free of 127 EiB';
 		res.shr_who = 'auth';
 		perms = res.perms = chk;
 		have_up2k_idx = have_tags_idx = 1;
 		have_mv = have_del = true;
 	}
 
-	var a = QS('#ops a[data-dest="up2k"]');
+	var a = QS('a.opa[data-dest="up2k"]');
 	if (have_up2k_idx) {
 		a.removeAttribute('data-perm');
 		a.setAttribute('tt', L.ot_u2i);
@@ -7936,7 +7947,7 @@ function apply_perms(res) {
 	clmod(ebi('srch_form'), 'tags', have_tags_idx);
 
 	a.style.display = '';
-	tt.att(QS('#ops'));
+	tt.att(QS('a.opa'));
 
 	for (var a = 0; a < chk.length; a++)
 		if (has(perms, chk[a]))
@@ -7952,12 +7963,16 @@ function apply_perms(res) {
 	if (idp_login && acct == "*")
 		dst = idp_login.replace(/\{dst\}/g, get_evpath());
 
-	ebi('acc_info').innerHTML = '<span id="srv_info2"><span>' + srvinf +
-		'</span></span>'+'<a id="goh" href="/?h">' + L.goh + '</a>' + '<span' + aclass + axs + L.access + '</span>' + (acct != '*' ?
-			'<form id="flogout" method="post" enctype="multipart/form-data"><input type="hidden" name="act" value="logout" /><input id="blogout" type="submit" value="' + L.logout + acct + '"></form>' :
-			'<a href="' + dst + '">' + L.login + '</a>');
+	var o = ebi('srv_info2');
+	if (o)
+		o.innerHTML = ebi('srv_info').innerHTML = '<span>' + srvinf + '</span>';
 
-	var o = QSA('#ops>a[data-perm]');
+	ebi('acc_info').innerHTML = '<span' + aclass + axs + L.access + '</span>'
+		+ (acct != '*'
+			? '<form id="flogout" method="post" enctype="multipart/form-data"><input type="hidden" name="act" value="logout" /><input id="blogout" type="submit" value="' + L.logout + acct + '"></form>'
+			: '<a href="' + dst + '">' + L.login + '</a>');
+
+	var o = QSA('a.opa[data-perm]');
 	for (var a = 0; a < o.length; a++) {
 		var display = '';
 		var needed = o[a].getAttribute('data-perm').split(' ');
@@ -7969,7 +7984,7 @@ function apply_perms(res) {
 		o[a].style.display = display;
 	}
 
-	var o = QSA('#ops>a[data-dep], #u2conf td[data-dep]');
+	var o = QSA('a.opa[data-dep], #u2conf td[data-dep]');
 	for (var a = 0; a < o.length; a++)
 		o[a].style.display = (
 			o[a].getAttribute('data-dep') != 'idx' || have_up2k_idx
@@ -7978,7 +7993,7 @@ function apply_perms(res) {
 	if (in_shr)
 		ebi('opa_srch').style.display = 'none';
 
-	var act = QS('#ops>a.act');
+	var act = QS('a.opa.act');
 	if (act && act.style.display === 'none')
 		goto();
 

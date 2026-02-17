@@ -17,6 +17,15 @@
 </head>
 
 <body>
+    <!-- Used in browser.js to hydrate other elements with the srv_info data -->
+    <div id="srv_info" style="display: none;"><span>{{ srv_info }}</span></div>
+
+    <div id="status-bar">
+        <div id="status-bar-left">
+        </div>
+        <div id="status-bar-right"></div>
+    </div>
+
 	<div id="ops"></div>
 
 	<div id="op_search" class="opview">
@@ -125,8 +134,6 @@
 	<a href="#" id="repl">π</a>
 
 </div>
-
-	<div id="srv_info"><span>{{ srv_info }}</span></div>
 
 	<div id="widget"></div>
 

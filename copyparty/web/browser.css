@@ -280,6 +280,36 @@ html .ayjump:focus {
 	left: .5em;
 	padding: .5em .7em;
 }
+
+
+#status-bar {
+    display: flex;
+    justify-content: space-between;
+    background: var(--bg-d3);
+    color: var(--srv-2);
+    padding: .2em;
+}
+#status-bar-left, #status-bar-right {
+    display: flex;
+    align-items: center;
+}
+#status-bar-right {
+    flex-direction: row-reverse;
+}
+#status-bar a {
+  margin: .2em;
+  padding: .2em;
+  border: 2pt solid var(--bg-u2);
+  border-radius: 4pt;
+}
+#status-bar span {
+  padding: .2em;
+}
+
+.sep {
+	color: var(--srv-1);
+}
+
 #path,
 #path * {
 	font-size: 1em;
@@ -547,20 +577,9 @@ html.y #path a:hover {
 #srv_info2,
 #acc_info {
 	color: var(--srv-2);
-	background: var(--bg);
 	white-space: nowrap;
 }
 #acc_info,
-#srv_info span,
-#srv_info2 span {
-	color: var(--srv-1);
-}
-#srv_info2 a {
-	padding: 0;
-}
-#srv_info2 {
-	display: none;
-}
 #acc_info {
 	right: 2em;
 }
@@ -574,12 +593,6 @@ html.y #path a:hover {
 }
 #flogout {
 	display: inline;
-}
-#goh+span {
-	color: var(--bg-u5);
-	padding-left: .5em;
-	margin-left: .5em;
-	border-left: .2em solid var(--bg-u5);
 }
 #repl {
 	padding: .33em;

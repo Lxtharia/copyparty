@@ -365,7 +365,6 @@ html.b #pctl {
 html.d #ops,
 html.c #ops,
 html.a #ops {
-	margin: 1.7em 1.5em 0 1.5em;
 	border-radius: .3em;
 	border-width: 1px 0;
 }
